@@ -12,6 +12,7 @@ def move_top():
 
 def move_right():
     print('Moving right')
+
     pass
 
 def move_bottom():
@@ -42,6 +43,9 @@ def move_circle():
         draw_boy(x, y)
         pass
 
+def move_triangle():
+    pass
+
 
 def draw_boy(x: float, y: float):
     clear_canvas_now()
@@ -51,7 +55,8 @@ def draw_boy(x: float, y: float):
 
 while True:
     move_rectangle()
-    # move_circle()
+    move_circle()
+    move_triangle()
     break
     pass
 
