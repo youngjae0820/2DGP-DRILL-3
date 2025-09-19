@@ -17,9 +17,9 @@ def move_right():
         draw_boy(780, y)
     pass
 
-def move_bottom():
+def move_bottom(start, end):
     print('Moving bottom')
-    for x in range(20, 780, 10):
+    for x in range(start, end, 10):
         draw_boy(x, 90)
     pass
 
@@ -34,7 +34,7 @@ def move_rectangle():
     print("Move Rectangle")
     move_top()
     move_left()
-    move_bottom()
+    move_bottom(20, 780)
     move_right()
     pass
 
@@ -43,13 +43,23 @@ def move_rectangle():
 def move_circle():
     print("Move Circle")
     r = 200
-    for deg in range(0,360):
+    for deg in range(0,-360,-5):
         x = r * math.cos(math.radians(deg)) + 400
         y = r * math.sin(math.radians(deg)) + 300
         draw_boy(x, y)
         pass
 
 def move_triangle():
+    move_bottom(200, 600) #삼각형 밑변
+
+    # 삼각형 오른쪽변
+    x, y = 600, 90
+    for i in range(0, 200, 5):
+        draw_boy(x - i, y + 2 * i)
+    # 삼각형 왼쪽변
+    x, y = 400, 490
+    for i in range(0, 200, 5):
+        draw_boy(x - i, y - 2 * i)
     pass
 
 
@@ -63,7 +73,6 @@ while True:
     move_rectangle()
     move_circle()
     move_triangle()
-    break
     pass
 
 
